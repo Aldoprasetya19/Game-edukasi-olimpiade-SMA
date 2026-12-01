@@ -56,7 +56,7 @@ LINES = [
     ("}", [("}", 52.45, 52.55)]),
 ]
 WIDE_AT = 53.0
-TERM = [("$ node evaluasi.ts", 53.7, 54.6), ("> ku masih ingin melihatmu esok hari.", 55.1, 56.9)]
+TERM = [("$ node evaluasi.ts", 43.4, 44.4), ("> ku masih ingin melihatmu esok hari.", 53.6, 55.4)]
 
 
 def build_times():
@@ -379,7 +379,7 @@ def assets():
 
 def terminal_layer(t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    a0 = min(1.0, max(0.0, (t - 53.6) / 0.4))
+    a0 = min(1.0, max(0.0, (t - 42.8) / 0.5))
     if a0 <= 0:
         return None
     d = ImageDraw.Draw(lay)
