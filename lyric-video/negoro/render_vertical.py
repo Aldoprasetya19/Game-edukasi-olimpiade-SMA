@@ -12,7 +12,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(HERE, "negoro_angin.mp3")
 OUT = os.path.join(HERE, "negoro_angin_lyric.mp4")
-FPS, DURATION = 30, 59.65
+FPS, DURATION = 30, 65.5
+AUDIO_END = 59.65
 W, H = 1080, 1920
 
 FD = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-"
@@ -44,12 +45,14 @@ LINES = [
     ("  mabur.duwur(melayangLayang);", [("mabur", 15.84, 16.45), (".duwur(", 16.52, 17.50), ("melayang", 17.62, 19.25), ("Layang);", 19.44, 20.15)]),
     ("  terbang.di(atasAwan);", [("terbang", 21.26, 22.30), (".di(", 22.40, 22.90), ("atas", 22.94, 23.75), ("Awan);", 23.86, 24.75)]),
     ("  ingin.melepas(rindu, sayang);", [("ingin", 25.28, 26.15), (".melepas(", 26.26, 27.40), ("rindu, ", 27.50, 28.35), ("sayang);", 28.40, 30.40)]),
-    ("  isih.tak(kangeni);", [("isih", 35.70, 36.80), (".tak(", 36.85, 37.70), ("kangeni);", 37.80, 40.50)]),
-    ("  isih.tak(tangisi);", [("isih", 43.10, 44.60), (".tak(", 44.70, 45.50), ("tangisi);", 45.60, 49.40)]),
-    ("}", [("}", 50.40, 50.55)]),
+    ("  kepisah.benua(negaraAngin);", [("kepisah", 35.70, 36.90), (".benua(", 37.00, 38.60), ("negara", 38.80, 39.50), ("Angin);", 39.62, 41.00)]),
+    ("  nggayuh.tresnamu(rasane, wesRaMungkin);", [("nggayuh", 43.50, 44.70), (".tresnamu(", 44.84, 46.00), ("rasane, ", 46.12, 47.00), ("wes", 47.12, 47.80), ("Ra", 47.88, 48.45), ("Mungkin);", 48.52, 49.40)]),
+    ("  wes.bedo(semanjak, jarakTeko);", [("wes", 50.40, 50.95), (".bedo(", 51.05, 52.10), ("semanjak, ", 52.26, 53.70), ("jarak", 53.84, 54.60), ("Teko);", 54.74, 55.40)]),
+    ("  tiyang.sing(mbiyen, takKenal);", [("tiyang", 56.30, 57.50), (".sing(", 57.64, 58.00), ("mbiyen, ", 58.06, 58.85), ("tak", 58.92, 59.25), ("Kenal);", 59.30, 59.62)]),
+    ("}", [("}", 59.85, 59.95)]),
 ]
-WIDE_AT = 51.40
-TERM = [("$ node negoroAngin.ts", 52.6, 53.9), ("> rindu terkirim.", 54.6, 55.9)]
+WIDE_AT = 60.35
+TERM = [("$ node negoroAngin.ts", 61.0, 62.0), ("> dadi wong liyo.", 62.5, 63.9)]
 
 
 def build_times():
@@ -158,12 +161,12 @@ def camera_path(n):
         lx = X0 + ind * CW
         s = 1.0 if t > 0.9 else 0.78
         vw = W / s
-        cu = max(lx + 0.24 * vw, cx - 0.14 * vw)
+        cu = max(lx + 0.24 * vw, cx - 0.06 * vw)
         raw["cu"].append(cu); raw["cv"].append(line_y(act))
         raw["s"].append(s); raw["focus"].append(act)
         k = act % 3
         raw["roll"].append([-7.5, -6.0, -8.5][k]); raw["pitch"].append([-20, -16, -23][k]); raw["yaw"].append([14, 10, 17][k])
-    sm = {k: spring(v, 3.2 if k in ("cu", "cv") else (5.0 if k == "focus" else 1.6)) for k, v in raw.items()}
+    sm = {k: spring(v, 4.3 if k in ("cu", "cv") else (5.0 if k == "focus" else 1.6)) for k, v in raw.items()}
     cams = []
     for f in range(n):
         t = f / FPS
@@ -174,7 +177,7 @@ def camera_path(n):
                          roll=sm["roll"][f] + 0.4 * math.sin(t * 0.5), pitch=sm["pitch"][f], yaw=sm["yaw"][f], wide=False))
         if t >= WIDE_AT:
             u = t - WIDE_AT
-            cams[-1] = dict(cu=X0 + 15 * CW, cv=TOP + 5.6 * LH, s=0.44 + 0.012 * u, focus=None,
+            cams[-1] = dict(cu=X0 + 19.5 * CW, cv=TOP + 6.9 * LH, s=0.38 + 0.012 * u, focus=None,
                             roll=-5.0, pitch=-9.0 + 0.15 * u, yaw=9.0 - 0.15 * u, wide=True, wide_u=u)
     return cams
 
@@ -372,7 +375,7 @@ def assets():
 
 def terminal_layer(t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    a0 = min(1.0, max(0.0, (t - 52.0) / 0.4))
+    a0 = min(1.0, max(0.0, (t - 60.9) / 0.4))
     if a0 <= 0:
         return None
     d = ImageDraw.Draw(lay)
@@ -436,7 +439,7 @@ def render_frame(t, cam):
     small = small.point(lambda v: max(0, v - 90) * 1.3)
     frame = ImageChops.add(frame, small.resize((W, H), Image.BILINEAR))
     frame = ImageChops.multiply(frame, A["vig"])
-    fade = min(1.0, t / 0.35, max(0.0, (DURATION - t) / 1.6))
+    fade = min(1.0, t / 0.35, max(0.0, (DURATION - t) / 1.4))
     if fade < 1:
         frame = Image.eval(frame, lambda v, f=fade: int(v * f))
     return frame
@@ -472,7 +475,8 @@ def main():
     lst = os.path.join(tmp, "list.txt")
     open(lst, "w").write("".join(f"file '{s}'\n" for s in segs))
     subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-i", AUDIO,
-                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest",
+                    "-map", "0:v", "-map", "1:a", "-af", f"afade=t=out:st={AUDIO_END - 0.45}:d=0.45,apad", "-t", str(DURATION),
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "256k",
                     "-movflags", "+faststart", OUT], check=True)
     print("wrote", OUT)
 
