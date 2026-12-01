@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = os.path.join(HERE, "evaluasi.mp3")
 OUT = os.path.join(HERE, "evaluasi_lyric.mp4")
-FPS, DURATION = 30, 68.5
-AUDIO_END = 60.0
+FPS, DURATION = 30, 59.8
+AUDIO_END = 52.85
 W, H = 1080, 1920
 
 FD = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-"
@@ -52,15 +52,11 @@ LINES = [
     ("  hari.belum(selesai);", [("hari", 5.70, 6.35), (".belum(", 6.40, 7.00), ("selesai);", 7.04, 8.90)]),
     ("  biasa.saja(), kamu.tak(apa);", [("biasa", 9.28, 10.15), (".saja(), ", 10.24, 10.95), ("kamu", 11.42, 12.15),
         (".tak(", 12.22, 12.65), ("apa);", 12.70, 13.45)]),
-] + C(15.44) + C(34.16) + [
-    ("  bilas(muka), gosok(gigi), evaluasi();", [("bilas", 52.90, 53.40), ("(muka), ", 53.50, 54.05),
-        ("gosok", 54.20, 54.70), ("(gigi), ", 54.80, 55.40), ("evaluasi();", 55.60, 56.95)]),
-    ("  tidur.sejenak(menemui, esokPagi);", [("tidur", 57.90, 58.25), (".sejenak(", 58.30, 59.30),
-        ("menemui", 59.44, 59.98), (", esokPagi);", 60.20, 60.90)]),
-    ("}", [("}", 61.15, 61.25)]),
+]+ C(15.44) + C(34.16) + [
+    ("}", [("}", 52.45, 52.55)]),
 ]
-WIDE_AT = 61.75
-TERM = [("$ node evaluasi.ts", 62.4, 63.3), ("> ku masih ingin melihatmu esok hari.", 63.8, 65.6)]
+WIDE_AT = 53.0
+TERM = [("$ node evaluasi.ts", 53.7, 54.6), ("> ku masih ingin melihatmu esok hari.", 55.1, 56.9)]
 
 
 def build_times():
@@ -185,7 +181,7 @@ def camera_path(n):
                          roll=sm["roll"][f] + 0.4 * math.sin(t * 0.5), pitch=sm["pitch"][f], yaw=sm["yaw"][f], wide=False))
         if t >= WIDE_AT:
             u = t - WIDE_AT
-            cams[-1] = dict(cu=X0 + 20.5 * CW, cv=TOP + 8.2 * LH, s=0.335 + 0.012 * u, focus=None,
+            cams[-1] = dict(cu=X0 + 20.5 * CW, cv=TOP + 6.9 * LH, s=0.37 + 0.012 * u, focus=None,
                             roll=-5.0, pitch=-9.0 + 0.15 * u, yaw=9.0 - 0.15 * u, wide=True, wide_u=u)
     return cams
 
@@ -383,7 +379,7 @@ def assets():
 
 def terminal_layer(t):
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    a0 = min(1.0, max(0.0, (t - 62.3) / 0.4))
+    a0 = min(1.0, max(0.0, (t - 53.6) / 0.4))
     if a0 <= 0:
         return None
     d = ImageDraw.Draw(lay)
