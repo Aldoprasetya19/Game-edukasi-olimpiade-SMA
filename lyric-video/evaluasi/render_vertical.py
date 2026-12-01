@@ -181,7 +181,7 @@ def camera_path(n):
                          roll=sm["roll"][f] + 0.4 * math.sin(t * 0.5), pitch=sm["pitch"][f], yaw=sm["yaw"][f], wide=False))
         if t >= WIDE_AT:
             u = t - WIDE_AT
-            cams[-1] = dict(cu=X0 + 20.5 * CW, cv=TOP + 6.9 * LH, s=0.37 + 0.012 * u, focus=None,
+            cams[-1] = dict(cu=X0 + 18.5 * CW, cv=TOP + 5.6 * LH, s=0.355 + 0.012 * u, focus=None,
                             roll=-5.0, pitch=-9.0 + 0.15 * u, yaw=9.0 - 0.15 * u, wide=True, wide_u=u)
     return cams
 
@@ -435,9 +435,6 @@ def render_frame(t, cam):
         bx = int(W * (0.15 + 0.7 * ((j * 0.37 + t * 0.013 * (j + 1)) % 1)) - b.width / 2)
         by = int(H * (0.25 + 0.12 * j) + 40 * math.sin(t * 0.3 + j) - b.height / 2)
         frame.paste(b, (bx, by), b)
-    term = terminal_layer(t)
-    if term is not None:
-        frame.paste(term, (0, 0), term)
     # bloom
     small = frame.resize((W // 4, H // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(6))
     small = small.point(lambda v: max(0, v - 90) * 1.3)
