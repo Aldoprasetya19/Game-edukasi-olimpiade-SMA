@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS = 1080, 1920, 30
 SS = 2                                  # supersampling for the trail layer
-INTRO, MAIN, OUTRO = 3.0, 36.0, 8.0
+INTRO, MAIN, OUTRO = 3.5, 100.0, 10.0
 DURATION = INTRO + MAIN + OUTRO
 
 FONT = "/usr/share/fonts/opentype/inter/"
